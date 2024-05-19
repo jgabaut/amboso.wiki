@@ -1,0 +1,61 @@
+# amboso
+
+### A build tool wrapping make, with some git integration, powered by bash.
+
+## Table of Contents
+
++ [The anvil project](#anvil)
++ [Prerequisites](#prereqs)
++ [Basic usage](#basic_usage)
++ [Subcommands](#subcommands)
++ [Options](#options)
+  + [Operations](#operations)
+  + [Output settings](#settings)
+  + [Compatibility settings](#compatibility)
++ [The stego.lock file](#stego_lock)
++ [Planned extensions](#planned_extensions)
+
+
+# The anvil project 
+
+This project started as a simple "batch job" runner, and it's stayed pretty much the same.
+
+Since the start, I was not going for a perfect implementation, but rather an explorative search of what I felt was useful ideas. Thus, I wanted to keep the idea of a "second implementation" in mind when picking the name.
+
+I decided to name the bash implementation `amboso` since it both means "anvil" in esperanto and kinda sounds like "I'm bozo".
+
+Having its roots in a plain bash script, the overall complexity was going to be inevitably constricted by the underlying implementation.
+
+Once this has been established, we can try to define the `anvil` interface if it were to be fruitful improving upon it.
+
+The first goal of the tool was being able to automate this pseudo-command chain:
+
+```sh
+git checkout MY_TAG; my_conf; my_rebuild; mv MY_BIN MY_DIR/; git switch -
+```
+
+Which will be referred to as the `core command chain` (or `CCC`) from now on.
+
+In other words, build git tags for a project by relegating the needed arguments for the checkout-build-move-switchback to a script. Aaaand also the whole build logic to `make`. This was done both for simplicity (not having to implement my own subset of `make` or similar to start off) and to allow the usage of this tool with a wider number of project, given the popularity of `make` itself.
+
+The `MY_TAG` argument could be just be expected as a command line argument, but since there was already a need for some file where needed arguments for the `CCC` would be stored, a list of all tool-expected tags was to be included with the build file.
+
+This means that some git tags for a project can be ignored completely by the tool, if they are not in the build file.
+
+So the core idea is: you have a C project that has a `make` target to build (and the target command chain doesn't create unignored files, more on this later) and you add a small file holding the needed arguments for the `CCC`.
+
+The tool supports some flags to pass specific parameters to the `CCC`, when ie. you want to change the arguments to the `my_conf` call, or the name of `MY_DIR`.
+
+The user should not be encumbered by any more setup than this, but unfortunately, up until recently my implementations were expecting a static directory tree to be present while performing an all-tags build (that is, to build all tags, the tool expected a pre-made `MY_DIR/vX.Y.Z/` dir, but at some point this was changed so that the base directory should be created when not found.
+
+This expectation is bad since it requires the user project to respect some `.gitignore` settings in order to really use the tool. More on this later. 
+
+# Prerequisites
+# Basic usage
+# The stego.lock file
+# Subcommands
+# Options
+## Operations
+## Output settings
+## Compatibility settings
+# Planned extensions
