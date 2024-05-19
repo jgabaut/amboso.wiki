@@ -1,6 +1,6 @@
 # amboso
 
-### A build tool wrapping make, with some git integration, powered by bash.
+A build tool wrapping make, with some git integration, powered by bash.
 
 ## Table of Contents
 
