@@ -9,6 +9,7 @@ A build tool wrapping make, with some git integration, powered by bash.
 + [Basic usage](#basic_usage)
 + [Subcommands](#subcommands)
 + [Options](#options)
+  + [Environment](#environment)
   + [Mode](#operations)
   + [Operations](#operations)
   + [Output settings](#settings)
@@ -106,11 +107,14 @@ The available keys are:
 # Subcommands
 # Options
 
+## Environment
+
 ## Mode
 - `T`: Run a test
 - `t`: Run all tests
 - `B`: Run in base mode
 - `g`: Run in git mode (default)
+- `x`: Run in stego parser mode
 
 ## Operations
 
@@ -120,6 +124,8 @@ The available keys are:
 - `i`: Init
 - `p`: Purge
 - `G`: Generate C header with some info for the project
+- `F`: Forced, ignores ready target binaries when building
+- `X`: Ignore git check, ignores the git status when not clean
 
 ## Output settings
 
@@ -128,11 +134,19 @@ The available keys are:
 - `v`: Print current anvil version and quit.
 - `W`: Print warranty info and quit.
 - `l`: List all tags for current mode.
+  - With `x`: lint passed stego file
 - `L`: List all tags.
+  - With `x`: report full lex
 - `s`: Silent, no output.
 - `q`: Quiet, less output.
 - `w`: Watch, prints timing for operations.
 - `P`: Plain, turns off colored output.
+- `J`: Journaled, logs all output to `./anvil_log.txt`.
 
 ## Compatibility settings
+
+- `e`: Extensions, *turns off* extensions to `2.0.0`.
+- `a`: Anvil version, to specify behaviour for patches to `2.0.0`.
+- `k`: Anvil kern, to specify the `anvil` mode to use.
+
 # Planned extensions
