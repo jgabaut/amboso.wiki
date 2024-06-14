@@ -108,13 +108,20 @@ The available keys are:
 # Options
 
 ## Environment
+- `O <stegodir>`: Set directory used to host the `stego.lock` file. Default: working directory, `BIN_DIR`
+- `D <dir>`: Set directory used to host the tagged versions. Default: `./bin`
+- `K <testsdir>`: Set directory used to host the tests.
+- `S <sourcename>`: Set filename used for source, for single-file mode.
+- `E <execname>`: Set filename used for target binary.
+- `M <minmaketag>`: Set min tag using make mode.
+- `Y <time>`: Set start time for `anvil`.
 
 ## Mode
 - `T`: Run a test
 - `t`: Run all tests
 - `B`: Run in base mode
 - `g`: Run in git mode (default)
-- `x`: Run in stego parser mode
+- `x <file>`: Run in stego parser mode
 
 ## Operations
 
@@ -142,6 +149,7 @@ The available keys are:
 - `w`: Watch, prints timing for operations.
 - `P`: Plain, turns off colored output.
 - `J`: Journaled, logs all output to `./anvil_log.txt`.
+- `V <level>`: Verbose, sets verbose level.
 
 ## Compatibility settings
 
