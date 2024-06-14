@@ -9,6 +9,7 @@ A build tool wrapping make, with some git integration, powered by bash.
 + [Basic usage](#basic_usage)
 + [Subcommands](#subcommands)
 + [Options](#options)
+  + [Mode](#operations)
   + [Operations](#operations)
   + [Output settings](#settings)
   + [Compatibility settings](#compatibility)
@@ -104,6 +105,13 @@ The available keys are:
 
 # Subcommands
 # Options
+
+## Mode
+- `T`: Run a test
+- `t`: Run all tests
+- `B`: Run in base mode
+- `g`: Run in git mode (default)
+
 ## Operations
 
 - `b`: Build
@@ -114,5 +122,17 @@ The available keys are:
 - `G`: Generate C header with some info for the project
 
 ## Output settings
+
+- `h`: Print usage help and quit.
+- `H`: Print paged usage help and quit.
+- `v`: Print current anvil version and quit.
+- `W`: Print warranty info and quit.
+- `l`: List all tags for current mode.
+- `L`: List all tags.
+- `s`: Silent, no output.
+- `q`: Quiet, less output.
+- `w`: Watch, prints timing for operations.
+- `P`: Plain, turns off colored output.
+
 ## Compatibility settings
 # Planned extensions
