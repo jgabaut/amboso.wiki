@@ -96,12 +96,23 @@ The available keys are:
   - `makevers`: first tag including a ready `Makefile`.
   - `automakevers`: first tag including a `Makefile.am` and a `configure.ac`, needed by `autotools` to generate a `Makefile`.
   - `tests`: name of the directory for tests.
+- For scope `tests`:
+  - `testsdir`: name of the directory for "success" tests, expected inside `tests` (from `build` scope).
+  - `errortestsdir`: name of the directory for "error" tests, expected inside `tests` (from `build` scope).
 - For scope `versions`:
   - Each key represents a supported `anvil` tag.
 
 # Subcommands
 # Options
 ## Operations
+
+- `b`: Build
+- `d`: Delete
+- `r`: Run
+- `i`: Init
+- `p`: Purge
+- `G`: Generate C header with some info for the project
+
 ## Output settings
 ## Compatibility settings
 # Planned extensions
