@@ -58,6 +58,7 @@ Namely, it needs:
 - `bash`, `>=4.0` (I've only tested with `>=5.x`)
 - `gawk` should be your `awk` symlink. If your `awk` is not `gawk` and you want to keep it that way, you can just install `gawk` for your platform and not symlink it.
 - `bc`
+- `autotools` to work with projects supporting `autotools`
 
 # Basic usage
 
@@ -67,7 +68,7 @@ The basic usage of the tools is:
 $ ./anvil -b <MY_TAG>
 ```
 
-And the expected result is for the target binary to be ready at `<MY_DIR>/v<MY_TAG>/`.
+And the expected result is for the target binary to be ready at `MY_DIR/vMY_TAG/`.
 
 # The stego.lock file
 
@@ -77,15 +78,26 @@ It uses a format loosely based on `TOML`:
 
 ```toml
 [anvil]
-kern = "ambosoC"
+kern = "amboso-C"
 [build]
 bin = "hello_world"
+[versions]
+"0.1.0" = "Foo"
 ```
 
 The available keys are:
 
-- `bin`: name for target binary. Only one target binary is permitted.
-- `source`: name for source file. Only used by the single-file build mode.
+- For scope `anvil`:
+  - `kern`: name of the `anvil` mode used by the project.
+  - `version`: version of `anvil` used by the project.
+- For scope `build`:
+  - `source`: name for source file. Only used by the single-file build mode.
+  - `bin`: name for target binary. Only one target binary is permitted.
+  - `makevers`: first tag including a ready `Makefile`.
+  - `automakevers`: first tag including a `Makefile.am` and a `configure.ac`, needed by `autotools` to generate a `Makefile`.
+  - `tests`: name of the directory for tests.
+- For scope `versions`:
+  - Each key represents a supported `anvil` tag.
 
 # Subcommands
 # Options
