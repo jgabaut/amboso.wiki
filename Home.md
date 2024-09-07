@@ -104,6 +104,9 @@ The available keys are:
 - For scope `versions`:
   - Each key represents a supported `anvil` tag.
 
+- The tool also checks for a global config file at `$HOME/.anvil/anvil.toml`
+  - Primarily useful to set a specific anvil version/kern you may want to use as default, without resorting to command aliasing.
+
 # Subcommands
 # Options
 
@@ -158,8 +161,6 @@ The available keys are:
 - `k`: Anvil kern, to specify the `anvil` mode to use.
 
 # Planned extensions
-- Add support for a global config file
-  - Primarily useful to set a specific anvil version/kern you may want to use as default, without resorting to command aliasing.
 - Add support for more project types
   - At the moment, the strong link with `autotools` for the `ambosoC` kern could be relaxed to allow for a simple script entryname.
   - A new "custom" kern could be added, intended to be a single process call expected to do the build, named explicitly by a new anvil key in the `stego.lock`.
@@ -168,5 +169,3 @@ The available keys are:
   - To implement this support, the current `toml` parsing module must be replaced by a proper one.
 - Rename config file to `stego.toml` and have the corresponding `stego.lock` be a file edited by the script itself
   - This may benefit from a proper `toml` parsing module, if such module also supports file editing
-- For `amboso 2.1.0`, only some basic global config file support is expected.
-  - Next release cycle may try to implement these features, but the primary reference implementation will still be `invil`.
