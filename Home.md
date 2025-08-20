@@ -18,7 +18,7 @@ A build tool wrapping make, with some git integration, powered by bash.
 + [Planned extensions](#planned_extensions)
 
 
-# The anvil project 
+# The anvil project
 
 This project started as a simple "batch job" runner, and it's stayed pretty much the same.
 
@@ -50,7 +50,7 @@ The tool supports some flags to pass specific parameters to the `CCC`, when ie. 
 
 The user should not be encumbered by any more setup than this, but unfortunately, up until recently my implementations were expecting a static directory tree to be present while performing an all-tags build (that is, to build all tags, the tool expected a pre-made `MY_DIR/vX.Y.Z/` dir, but at some point this was changed so that the base directory should be created when not found.
 
-This expectation is bad since it requires the user project to respect some `.gitignore` settings in order to really use the tool. More on this later. 
+This expectation is bad since it requires the user project to respect some `.gitignore` settings in order to really use the tool. More on this later.
 
 # Prerequisites
 
@@ -108,6 +108,14 @@ The available keys are:
   - Primarily useful to set a specific anvil version/kern you may want to use as default, without resorting to command aliasing.
 
 # Subcommands
+
+- `test [-lb] [TESTNAME]` runs all tests or the passed `TESTNAME`.
+  - `-b` turns on record mode
+  - `-l` shows a list of all test names
+- `build` tries building the latest tag
+- `help` shows usage info
+- `version` prints version info
+
 # Options
 
 ## Environment
