@@ -113,6 +113,7 @@ The available keys are:
   - `-b` turns on record mode
   - `-l` shows a list of all test names
 - `build` tries building the latest tag
+- `init` prepares a new anvil project
 - `help` shows usage info
 - `version` prints version info
 
